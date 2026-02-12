@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  ::selection {
+    background-color: rgba(126, 206, 192, 0.3);
+    color: #f0f4f3;
+  }
+}
+
+@layer components {
+  .fade-in-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .fade-in-visible {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .fade-in-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
