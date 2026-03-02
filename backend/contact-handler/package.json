@@ -1,0 +1,6 @@
+{
+  "name": "contact-handler",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lambda handler for Ho'okele Systems contact form"
+}

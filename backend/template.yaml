@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+
+Description: Ho'okele Systems contact form backend (Lambda Function URL + SES)
+
+Parameters:
+  TurnstileSecretKey:
+    Type: String
+    NoEcho: true
+    Description: Cloudflare Turnstile secret key
+
+  ToEmail:
+    Type: String
+    Default: henry@hookelesystems.com
+    Description: Destination address for contact form submissions
+
+  FromEmail:
+    Type: String
+    Default: henry@hookelesystems.com
+    Description: SES-verified sender address
+
+Globals:
+  Function:
+    Runtime: nodejs18.x
+    Architectures:
+      - arm64
+    Timeout: 10
+    Environment:
+      Variables:
+        TURNSTILE_SECRET_KEY: !Ref TurnstileSecretKey
+        TO_EMAIL: !Ref ToEmail
+        FROM_EMAIL: !Ref FromEmail
+
+Resources:
+  ContactFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.handler
+      CodeUri: contact-handler/
+      Description: Validates Turnstile token and sends contact email via SES
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: BUFFERED
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - ses:SendEmail
+                - ses:SendRawEmail
+              Resource: "*"
+
+Outputs:
+  FunctionUrl:
+    Description: >
+      Lambda Function URL — add as a CloudFront origin, then create a
+      behavior for /api/* pointing to it with CachingDisabled policy.
+    Value: !GetAtt ContactFunctionUrl.FunctionUrl

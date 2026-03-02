@@ -1,6 +1,10 @@
+import { useState } from "react";
 import Section from "./Section";
+import ContactModal from "./ContactModal";
 
 export default function Contact() {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
     <Section id="contact" title="Get In Touch" className="bg-brand-darker">
       <div className="mx-auto max-w-2xl text-center">
@@ -79,13 +83,15 @@ export default function Contact() {
           </a>
         </div>
 
-        <a
-          href="mailto:henry@hookelesystems.com?subject=Consultation%20Request"
+        <button
+          onClick={() => setModalOpen(true)}
           className="mt-10 inline-block rounded-md bg-brand-mint px-8 py-3.5 text-base font-semibold text-brand-darkest shadow-lg shadow-brand-mint/20 transition-all hover:bg-brand-mint-bright hover:shadow-brand-mint/30"
         >
           Schedule a Consultation
-        </a>
+        </button>
       </div>
+
+      <ContactModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </Section>
   );
 }
